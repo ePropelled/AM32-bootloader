@@ -1456,5 +1456,8 @@ bool DroneCAN_boot_ok(void)
 
   return true;
 }
-
+bool DroneCAN_has_seen_CAN(void)
+{
+    return can_seen;
+}
 #endif // DRONECAN_SUPPORT

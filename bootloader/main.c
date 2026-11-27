@@ -883,8 +883,13 @@ static bool serialreadChar()
           bl_serial_active = false;
           bl_serial_idle_count = 0;
         }
-      } else if (DroneCAN_update()) {
+      } else /*if (DroneCAN_update())*/ {
+        //jump();
+        bool boot_ok = DroneCAN_update();
+
+        if (DroneCAN_has_seen_CAN() && boot_ok) {
         jump();
+        }   
       }
       bl_timer_reset();
     }
